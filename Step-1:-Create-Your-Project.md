@@ -29,3 +29,6 @@ Now you can easily compile the whole project and run it:
 ![Screenshot from 2021-09-28 21-56-37.png](https://i.loli.net/2021/09/28/OIGCRmg5y81XE3i.png)
 
 ## Import Resources
+We need some image resources to build a flappy bird game.
+
+You can find resources on [flappy Bird 素材-合集成套素材](https://www.aigei.com/view/71187.html)
