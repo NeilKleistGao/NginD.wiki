@@ -18,4 +18,14 @@ You should provide your project's name and path:
 And you can find your project folder!
 
 ## Compile and Run Your Game
+To compile the project, you should make sure your cmake can work perfectly. We suggest that you use CLion to manage your projects:
+
+![Screenshot from 2021-09-28 21-53-06.png](https://i.loli.net/2021/09/28/xOFkTivShsfCtV6.png)
+
+Of course, you can use other IDE, such as VS Code or Visual Studio. There are also some plugins to support cmake on these platforms.
+
+Now you can easily compile the whole project and run it:
+
+![Screenshot from 2021-09-28 21-56-37.png](https://i.loli.net/2021/09/28/OIGCRmg5y81XE3i.png)
+
 ## Import Resources
