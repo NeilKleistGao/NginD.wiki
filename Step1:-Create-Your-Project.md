@@ -31,7 +31,7 @@ Now you can easily compile the whole project and run it:
 ## Import Resources
 We need some image resources to build a flappy bird game.
 
-You can find resources here: [flappy Bird 素材-合集成套素材](https://www.aigei.com/view/71187.html).
+You can find resources here: [Flappy Bird](https://www.spriters-resource.com/mobile/flappybird/).
 
 After downloading, you can put them in the directory `resources/images`.
 
