@@ -126,6 +126,21 @@ Everything in the game world is an entity object. You can create an entity like 
 + `children`: AN entity may have some children entities that inherit some properties from their parent object.
 
 ## Component
+```json
+{
+  "type": "Label",
+  "name": "Label",
+  "font": "manaspc.ttf",
+  "size": 36,
+  "text": "Welcome to Engine-D!",
+  "color": "#FFFFFFFF",
+  "alignment": 2
+}
+```
+There are assorted components in the engine, like label or sprite. you can use them to implement some functions.
+
+Nevertheless, each component has totally different variables so it's impossible for me to introduce them all in a chapter.
+You can find details in the document. In the later content, we will also introduce some of them when we need to use them.
 
 # Create 3 worlds we need
 ## Welcome World
