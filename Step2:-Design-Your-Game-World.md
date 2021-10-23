@@ -81,6 +81,20 @@ Now we take `worlds/welcome.json` as an example:
 You can learn how to organize your world by writing JSON files before the visual editor is supported.
 
 ## Basic Properties
+There are some basic properties belonging to the world:
+```json
+"world-name": "welcome",
+"background-color": "#000000FF",
+"camera": {
+  "x": 300,
+  "y": 400
+}
+```
+
++ `world-name`: The name of this world. you can load a new world by giving a specified name. So make sure each world has a unique name.
++ `background-color`: The background color in this world. It's written in hex RGBA format.
++ `camera`: It describes the initial position of the camera.
+
 ## Entity
 ## Component
 
