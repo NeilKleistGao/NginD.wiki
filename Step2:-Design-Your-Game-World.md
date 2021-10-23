@@ -96,6 +96,35 @@ There are some basic properties belonging to the world:
 + `camera`: It describes the initial position of the camera.
 
 ## Entity
+Everything in the game world is an entity object. You can create an entity like this:
+```json
+{
+  "id": 1,
+  "name": "title",
+  "position": {
+    "x": 300,
+    "y": 700
+  },
+  "scale": {
+    "x": 1,
+    "y": 1
+  },
+  "rotate": 0,
+  "z-order": 0,
+  "components": [
+  ],
+  "children": [
+  ]
+},
+```
++ `id` & `name`: You can find entities in the world by given id or name. Generally speaking, id is used by the engine itself (like physics simulation) while names are used by you yourself because they are easy to recognize and remember
++ `position`: Where to put this entity
++ `scale`: How you stretch the entity. You can set them negative to flip the entity
++ `rotate`: How you rotate the entity
++ `z-order`: The z-order is greater, the priority of rendering is lower and it can be displayed on the top
++ `components`: An entity is just an entity and it provides no function. If you want to add some features, you need to use components.
++ `children`: AN entity may have some children entities that inherit some properties from their parent object.
+
 ## Component
 
 # Create 3 worlds we need
