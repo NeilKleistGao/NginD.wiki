@@ -1,5 +1,5 @@
 ## Download NginD
-Firstly, you need to download NginD. Now the latest version is [V1.0.0](https://github.com/NeilKleistGao/NginD/releases/tag/v1.0.0).
+Firstly, you need to download NginD. Now the latest version is [V1.0.1](https://github.com/NeilKleistGao/NginD/releases/tag/v1.0.1).
 Your NginD's directory may look like this:
 
 ![Screenshot from 2021-09-28 21-43-52.png](https://i.loli.net/2021/09/28/8vTASgaKo7y1rpw.png)
