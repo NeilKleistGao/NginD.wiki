@@ -239,7 +239,36 @@ We need a background image, a title and a piece of hint information in the welco
   ]
 }
 ```
+Here are two components used in the scene: Sprite and Label.
 
+A Sprite is described like this:
+
+```json
+{
+  "type": "Sprite",
+  "name": "Sprite",
+  "filename": "sprites.png",
+  "shader": "sprite",
+  "boundary": {
+    "left-bottom": {
+      "x": 0,
+      "y": 0
+    },
+    "right-up": {
+      "x": 144,
+      "y": 256
+    }
+  },
+  "color": "#FFFFFFFF"
+}
+```
+
++ `type`: the type of component
++ `name`: the name of this component
++ `filename`: the texture file
++ `shader`: the shader program's name. the default program is `sprite`
++ `boundary`: a rect object used for clipping in texture
++ `color`: the color mask of this sprite
 
 ## Game World
 ## Score World
