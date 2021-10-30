@@ -270,6 +270,25 @@ A Sprite is described like this:
 + `boundary`: a rect object used for clipping in texture
 + `color`: the color mask of this sprite
 
+A Label is described like this:
+
+```json
+{
+  "type": "Label",
+  "name": "Label",
+  "font": "manaspc.ttf",
+  "size": 24,
+  "text": "Press Space to Start",
+  "color": "#FFFFFFFF",
+  "alignment": 2
+}
+```
++ `font`: the font file of this label
++ `size`: font size
++ `text`: the text to show
++ `color`: text color
++ `alignment`: the alignment of this label. There are 3 kinds of alignment: 0 stands for align left, 1 for align center and 2 for align right
+
 ## Game World
 ## Score World
 # Switch different worlds
