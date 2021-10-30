@@ -287,8 +287,183 @@ A Label is described like this:
 + `size`: font size
 + `text`: the text to show
 + `color`: text color
-+ `alignment`: the alignment of this label. There are 3 kinds of alignment: 0 stands for align left, 1 for align center and 2 for align right
++ `alignment`: the alignment of this label. There are 3 kinds of alignment: 0 stands for align-left, 1 for align-center, and 2 for align-right
 
 ## Game World
+```json
+{
+  "world-name": "game",
+  "background-color": "#000000FF",
+  "camera": {
+    "x": 300,
+    "y": 400
+  },
+  "children": [
+    {
+      "id": 1,
+      "name": "score",
+      "position": {
+        "x": 600,
+        "y": 800
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "anchor": {
+        "x": 1,
+        "y": 0.5
+      },
+      "rotate": 0,
+      "z-order": 1,
+      "components": [
+        {
+          "type": "Label",
+          "name": "Label",
+          "font": "manaspc.ttf",
+          "size": 18,
+          "text": "Score:0",
+          "color": "#FFFFFFFF",
+          "alignment": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "background",
+      "position": {
+        "x": 300,
+        "y": 400
+      },
+      "scale": {
+        "x": 4.167,
+        "y": 3.125
+      },
+      "rotate": 0,
+      "z-order": 0,
+      "components": [
+        {
+          "type": "Sprite",
+          "name": "Sprite",
+          "filename": "sprites.png",
+          "shader": "sprite",
+          "boundary": {
+            "left-bottom": {
+              "x": 0,
+              "y": 0
+            },
+            "right-up": {
+              "x": 144,
+              "y": 256
+            }
+          },
+          "color": "#FFFFFFFF"
+        }
+      ]
+    }
+  ],
+  "components": [
+  ]
+}
+```
+
 ## Score World
+```json
+{
+    "world-name": "score",
+    "background-color": "#000000FF",
+    "camera": {
+      "x": 300,
+      "y": 400
+    },
+  "children": [
+    {
+      "id": 1,
+      "name": "title",
+      "position": {
+        "x": 300,
+        "y": 500
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotate": 0,
+      "z-order": 1,
+      "components": [
+        {
+          "type": "Label",
+          "name": "Label",
+          "font": "manaspc.ttf",
+          "size": 36,
+          "text": "Your Score: 0",
+          "color": "#FFFFFFFF",
+          "alignment": 2
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "background",
+      "position": {
+        "x": 300,
+        "y": 400
+      },
+      "scale": {
+        "x": 4.167,
+        "y": 3.125
+      },
+      "rotate": 0,
+      "z-order": 0,
+      "components": [
+        {
+          "type": "Sprite",
+          "name": "Sprite",
+          "filename": "sprites.png",
+          "shader": "sprite",
+          "boundary": {
+            "left-bottom": {
+              "x": 0,
+              "y": 0
+            },
+            "right-up": {
+              "x": 144,
+              "y": 256
+            }
+          },
+          "color": "#FFFFFFFF"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "info",
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotate": 0,
+      "z-order": 1,
+      "components": [
+        {
+          "type": "Label",
+          "name": "Label",
+          "font": "manaspc.ttf",
+          "size": 24,
+          "text": "Press Space to Continue",
+          "color": "#FFFFFFFF",
+          "alignment": 2
+        }
+      ]
+    }
+  ],
+  "components": [
+  ]
+}
+```
+
 # Switch different worlds
