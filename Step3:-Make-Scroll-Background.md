@@ -140,6 +140,13 @@ function Scroller:exit()
 end
 ```
 
+Here is the usage of function `setPositionX`:
+
+![Screenshot from 2021-10-30 16-54-34.png](https://i.loli.net/2021/10/30/LhrNWQbPpZudiCU.png)
+
+You can get all document about `EntityObject` [here](https://ngind-doc.netlify.app/classngind_1_1objects_1_1entityobject).
+Now understanding how to set and get is enough for us.
+
 Then attach it to both two background objects:
 ```json
 {
