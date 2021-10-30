@@ -6,9 +6,6 @@ Now we take `worlds/welcome.json` as an example:
     "world-name": "welcome",
     "background-color": "#000000FF",
     "size": {
-      "width": 600,
-      "height": 800
-    },
     "camera": {
       "x": 300,
       "y": 400
@@ -144,6 +141,106 @@ You can find details in the document. In the later content, we will also introdu
 
 # Create 3 worlds we need
 ## Welcome World
+We need a background image, a title and a piece of hint information in the welcome world:
+```json
+{
+  "world-name": "welcome",
+  "background-color": "#000000FF",
+  "camera": {
+    "x": 300,
+    "y": 400
+  },
+  "children": [
+    {
+      "id": 1,
+      "name": "title",
+      "position": {
+        "x": 300,
+        "y": 700
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotate": 0,
+      "z-order": 1,
+      "components": [
+        {
+          "type": "Label",
+          "name": "Label",
+          "font": "manaspc.ttf",
+          "size": 36,
+          "text": "Flappy Bird",
+          "color": "#FFFFFFFF",
+          "alignment": 2
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "background",
+      "position": {
+        "x": 300,
+        "y": 400
+      },
+      "scale": {
+        "x": 4.167,
+        "y": 3.125
+      },
+      "rotate": 0,
+      "z-order": 0,
+      "components": [
+        {
+          "type": "Sprite",
+          "name": "Sprite",
+          "filename": "sprites.png",
+          "shader": "sprite",
+          "boundary": {
+            "left-bottom": {
+              "x": 0,
+              "y": 0
+            },
+            "right-up": {
+              "x": 144,
+              "y": 256
+            }
+          },
+          "color": "#FFFFFFFF"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "info",
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotate": 0,
+      "z-order": 1,
+      "components": [
+        {
+          "type": "Label",
+          "name": "Label",
+          "font": "manaspc.ttf",
+          "size": 24,
+          "text": "Press Space to Start",
+          "color": "#FFFFFFFF",
+          "alignment": 2
+        }
+      ]
+    }
+  ],
+  "components": [
+  ]
+}
+```
+
+
 ## Game World
 ## Score World
 # Switch different worlds
