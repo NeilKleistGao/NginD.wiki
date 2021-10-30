@@ -467,3 +467,43 @@ A Label is described like this:
 ```
 
 # Switch different worlds
+Now we need to react to players' behaviors. When players press the space, we should start the game.
+
+We create a state machine in the welcome world and it can receive all keyboard events and respond to them. You can use `sm.sh` to create a state machine in the script folder.
+
+Then edit this Lua script file:
+```lua
+GameStarter = class("GameStarter")
+
+function GameStarter:ctor()
+end
+
+function GameStarter:enter()
+    self.move("Idle")
+end
+
+function GameStarter:updateIdle()
+    if Input:getKeyReleased(KEY_CODE.SPACE) then
+        Game:destroyAndLoadWorld("game")
+    end
+end
+
+function GameStarter:exit()
+end
+```
+
+You need to attach this script to the welcome world:
+```json
+"components": [
+  {
+    "type": "StateMachine",
+    "name": "GameStarter",
+    "driver-script": "game_starter.lua",
+    "classname": "GameStarter",
+    "subscription": [
+    ]
+  }
+]
+```
+
+Try it in your game!
