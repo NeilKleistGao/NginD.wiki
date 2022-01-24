@@ -158,3 +158,5 @@ Then attach it to both two background objects:
   ]
 }
 ```
+
+Now run your game, and you can find the background would repeat infinitely!
