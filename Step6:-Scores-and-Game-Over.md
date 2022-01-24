@@ -92,3 +92,32 @@ end
 ```
 
 ## Good Game, Well Play
+When the game is over, we need to show the scores scene, so we add a function to `ScoreLabel`:
+```lua
+function ScoreLabel:onGameOver()
+  print("score: "..tostring(self.score))
+  Archive:setInteger("score", self.score)
+  Archive:flush()
+  if not Archive:getBoolean("training") then
+    Game:destroyAndLoadWorld("score")
+  end
+end
+```
+
+And we should read score in the scores scene from the Archive:
+```lua
+ScoreGetter = class("ScoreGetter")
+
+function ScoreGetter:ctor()
+end
+
+function ScoreGetter:enter()
+  local label = engine.Label.getComponent(self.game_object)
+  local score = Archive:getInteger("score", 0)
+  label:setText("Your Score: "..tostring(score))
+  self.halt()
+end
+
+function ScoreGetter:exit()
+end
+```
