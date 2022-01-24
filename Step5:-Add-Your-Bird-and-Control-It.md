@@ -117,3 +117,208 @@ end
 ```
 
 ## Fail When Bird Dives Into The Ground/Pipes
+If the bird flys too high or too low, or just dives into the pipes, we should end the game immediately.
+We have added a collider to the bird, so we need just add a callback function:
+
+```lua
+function Bird:onBeginContact(sender, data)
+  self.notifyAll("GameOver", nil)
+end
+```
+
+Then add some collision area in the world:
+```lua
+{
+      "id": 5,
+      "name": "DeadArea",
+      "position": {
+        "x": 100,
+        "y": 537
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotate": 0,
+      "z-order": 0,
+      "components": [
+        {
+          "type": "RigidBody",
+          "name": "RigidBody",
+          "init-position": {
+            "x": 100,
+            "y": 537
+          },
+          "init-angle": 0,
+          "angular-damping": 0,
+          "linear-damping": 0,
+          "rigid-type": 1,
+          "fixed-rotation": true,
+          "gravity-scale": 0,
+          "friction": 1,
+          "density": 0,
+          "category": 1,
+          "mask": 1,
+          "shape": {
+            "name": "polygon",
+            "data": {
+              "length": 1,
+              "vertex": [
+                {"x":  50, "y": 50}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ground1",
+      "position": {
+        "x": 154,
+        "y": 0
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "scale": {
+        "x": 2,
+        "y": 2
+      },
+      "rotate": 0,
+      "z-order": 2,
+      "components": [
+        {
+          "type": "Sprite",
+          "name": "Sprite",
+          "filename": "sprites.png",
+          "shader": "sprite",
+          "boundary": {
+            "left-bottom": {
+              "x": 146,
+              "y": 0
+            },
+            "right-up": {
+              "x": 300,
+              "y": 56
+            }
+          },
+          "color": "#FFFFFFFF"
+        },
+        {
+          "type": "StateMachine",
+          "name": "Scroller",
+          "driver-script": "scroller.lua",
+          "classname": "Scroller",
+          "subscription": [
+          ]
+        },
+        {
+          "type": "RigidBody",
+          "name": "RigidBody",
+          "init-position": {
+            "x": 154,
+            "y": 0
+          },
+          "init-angle": 0,
+          "angular-damping": 0,
+          "linear-damping": 0,
+          "rigid-type": 0,
+          "fixed-rotation": true,
+          "gravity-scale": 0,
+          "friction": 1,
+          "density": 0,
+          "category": 1,
+          "mask": 1,
+          "shape": {
+            "name": "polygon",
+            "data": {
+              "length": 4,
+              "vertex": [
+                {"x":  -154, "y": 112},
+                {"x":  154, "y": 112},
+                {"x":  154, "y": 0},
+                {"x":  -154, "y": 0}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ground2",
+      "position": {
+        "x": 460,
+        "y": 0
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "scale": {
+        "x": 2,
+        "y": 2
+      },
+      "rotate": 0,
+      "z-order": 2,
+      "components": [
+        {
+          "type": "Sprite",
+          "name": "Sprite",
+          "filename": "sprites.png",
+          "shader": "sprite",
+          "boundary": {
+            "left-bottom": {
+              "x": 146,
+              "y": 0
+            },
+            "right-up": {
+              "x": 300,
+              "y": 56
+            }
+          },
+          "color": "#FFFFFFFF"
+        },
+        {
+          "type": "StateMachine",
+          "name": "Scroller",
+          "driver-script": "scroller.lua",
+          "classname": "Scroller",
+          "subscription": [
+          ]
+        },
+        {
+          "type": "RigidBody",
+          "name": "RigidBody",
+          "init-position": {
+            "x": 462,
+            "y": 0
+          },
+          "init-angle": 0,
+          "angular-damping": 0,
+          "linear-damping": 0,
+          "rigid-type": 0,
+          "fixed-rotation": true,
+          "gravity-scale": 0,
+          "friction": 1,
+          "density": 0,
+          "category": 1,
+          "mask": 1,
+          "shape": {
+            "name": "polygon",
+            "data": {
+              "length": 4,
+              "vertex": [
+                {"x":  -154, "y": 112},
+                {"x":  154, "y": 112},
+                {"x":  154, "y": 0},
+                {"x":  -154, "y": 0}
+              ]
+            }
+          }
+        }
+      ]
+    }
+```
