@@ -50,3 +50,29 @@ end
 function Trainer:exit()
 end
 ```
+
+Then add those necessary functions:
+```lua
+PipesFactory = class("PipesFactory")
+# ...
+function PipesFactory:getNextPipePosition()
+  if self == nil or self.tail - self.head == 0 then
+    print(self.tail - self.head)
+    return engine.vec2(360, 0)
+  end
+
+  return self.list[self.head]:getPosition()
+end
+```
+
+```lua
+Bird = class("Bird")
+# ...
+function Bird:getPosition()
+  return self.game_object:getPosition()
+end
+
+function Bird:isGG()
+  return self.gg
+end
+```
