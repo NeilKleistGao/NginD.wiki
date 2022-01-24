@@ -76,3 +76,16 @@ function Bird:isGG()
   return self.gg
 end
 ```
+
+Now the AI will use the `Q Learning` algorithm to learn how to play this game.
+If you don't want to replay the game by yourself, you can add this script to your welcome world:
+```lua
+function GameStarter:updateIdle(delta)
+    if Input:getKeyReleased(KEY_CODE.SPACE) then
+        Archive:setBoolean("training", false)
+        Game:destroyAndLoadWorld("game")
+    elseif self.auto and Archive:getBoolean("training") then
+        Game:destroyAndLoadWorld("game")
+    end
+end
+```
