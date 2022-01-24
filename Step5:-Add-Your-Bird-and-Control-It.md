@@ -84,4 +84,36 @@ After you finished your animation creation, you can add a bird into your game sc
     }
 ```
 
+In script `bird.lua`, you can add a state to let it fly when players press the space:
+```lua
+Bird = class("Bird")
+
+function Bird:ctor()
+  self.rigid = nil
+  self.anim = nil
+end
+
+function Bird:enter()
+  self.rigid = engine.RigidBody.getComponent(self.game_object)
+  self.anim = engine.AsepriteAnimation.getComponent(self.game_object)
+  self.move("Play")
+end
+
+function Bird:updatePlay()
+  if Input:getKeyReleased(KEY_CODE.SPACE) then
+    self:fly()
+  end
+end
+
+function Bird:fly()
+  self.rigid:setVelocity(engine.vec2(0, 20))
+  self.anim:play("fly")
+end
+
+
+function Bird:exit()
+end
+
+```
+
 ## Fail When Bird Dives Into The Ground/Pipes
