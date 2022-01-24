@@ -89,3 +89,7 @@ function GameStarter:updateIdle(delta)
     end
 end
 ```
+
+This algorithm can lead to a very high scores:
+
+![Screenshot from 2022-01-24 12-03-39.png](https://s2.loli.net/2022/01/24/G1kw3mfnJqYRcPC.png)
