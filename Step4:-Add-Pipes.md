@@ -51,6 +51,154 @@ You should put your prefab files in `config/prefabs` like this:
 }
 ```
 
+You can specify some arguments so that they can be modified after being loaded when the game has started.
+
 ## Create Prefab for Pipes
+Now we start to create a prefab for our pipes in the game:
+```json
+{
+  "name": "pipes",
+  "position": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": {
+    "x": 1.8,
+    "y": 2.5
+  },
+  "rotate": 0,
+  "z-order": 1,
+  "components": [
+    {
+      "type": "StateMachine",
+      "name": "Pipe",
+      "driver-script": "pipe.lua",
+      "classname": "Pipe",
+      "subscription": [
+      ]
+    }
+  ],
+  "children": [
+    {
+      "name": "pipe1",
+      "position": {
+        "x": 0,
+        "y": 500
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotate": 0,
+      "z-order": 1,
+      "components": [
+        {
+          "type": "Sprite",
+          "name": "Sprite",
+          "filename": "sprites.png",
+          "shader": "sprite",
+          "boundary": {
+            "left-bottom": {
+              "x": 303,
+              "y": 0
+            },
+            "right-up": {
+              "x": 329,
+              "y": 134
+            }
+          },
+          "color": "#FFFFFFFF"
+        },
+        {
+          "type": "RigidBody",
+          "name": "RigidBody",
+          "init-position": {
+            "x": 0,
+            "y": 500
+          },
+          "init-angle": 0,
+          "angular-damping": 0,
+          "linear-damping": 0,
+          "rigid-type": 0,
+          "fixed-rotation": true,
+          "gravity-scale": 0,
+          "friction": 1,
+          "density": 0,
+          "category": 1,
+          "mask": 1,
+          "shape": {
+            "name": "polygon",
+            "data": {
+              "length": 1,
+              "vertex": [
+                {"x":  52, "y": 335}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pipe2",
+      "position": {
+        "x": 0,
+        "y": 100
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotate": 0,
+      "z-order": 1,
+      "components": [
+        {
+          "type": "Sprite",
+          "name": "Sprite",
+          "filename": "sprites.png",
+          "shader": "sprite",
+          "boundary": {
+            "left-bottom": {
+              "x": 330,
+              "y": 0
+            },
+            "right-up": {
+              "x": 356,
+              "y": 121
+            }
+          },
+          "color": "#FFFFFFFF"
+        },
+        {
+          "type": "RigidBody",
+          "name": "RigidBody",
+          "init-position": {
+            "x": 0,
+            "y": 100
+          },
+          "init-angle": 0,
+          "angular-damping": 0,
+          "linear-damping": 0,
+          "rigid-type": 0,
+          "fixed-rotation": true,
+          "gravity-scale": 0,
+          "friction": 1,
+          "density": 0,
+          "category": 1,
+          "mask": 1,
+          "shape": {
+            "name": "polygon",
+            "data": {
+              "length": 1,
+              "vertex": [
+                {"x":  52, "y": 302.5}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+```
 
 ## Use a Factory to Add Pipes in Your World
